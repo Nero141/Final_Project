@@ -1,7 +1,12 @@
 from datetime import datetime
 from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, FiniteFloat
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    FiniteFloat,
+    Field
+)
 
 
 class OperationType(str, Enum):
@@ -13,22 +18,19 @@ class OperationType(str, Enum):
 
 class CalculationCreate(BaseModel):
     operation: OperationType
-    operand_a: FiniteFloat
-    operand_b: FiniteFloat
+    inputs: list[FiniteFloat] = Field(min_length=2)
 
 
 class CalculationUpdate(BaseModel):
     operation: OperationType
-    operand_a: FiniteFloat
-    operand_b: FiniteFloat
+    inputs: list[FiniteFloat] = Field(min_length=2)
 
 
 class CalculationResponse(BaseModel):
     id: int
     user_id: int
     operation: OperationType
-    operand_a: float
-    operand_b: float
+    inputs: list[float]
     result: float
     created_at: datetime
 

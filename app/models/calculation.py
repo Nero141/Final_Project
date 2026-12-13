@@ -2,6 +2,7 @@ from sqlalchemy import (
     Column, Integer, String, Float,
     DateTime, ForeignKey, func
 )
+from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import relationship
 
 from app.database import Base
@@ -21,8 +22,7 @@ class Calculation(Base):
 
     operation = Column(String(50), nullable=False)
 
-    operand_a = Column(Float, nullable=False)
-    operand_b = Column(Float, nullable=False)
+    inputs = Column(ARRAY(Float), nullable=False)
 
     result = Column(Float, nullable=False)
 
