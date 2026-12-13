@@ -73,3 +73,15 @@ def dashboard_page(request: Request):
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+
+@app.get(
+    "/profile",
+    response_class=HTMLResponse,
+    include_in_schema=False
+)
+def profile_page(request: Request):
+
+    return templates.TemplateResponse(
+        request=request,
+        name="profile.html"
+    )

@@ -328,3 +328,48 @@ tbody tr:hover {
 [hidden] {
     display: none !important;
 }
+
+/* =========================
+   User Profile
+   ========================= */
+
+.profile-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.profile-container .card {
+    margin-bottom: 24px;
+}
+
+.profile-container h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+.profile-container .form-group {
+    margin-bottom: 20px;
+}
+
+.profile-container small {
+    display: block;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.profile-container .btn-primary {
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+
+    .profile-container {
+        width: 100%;
+    }
+
+    .profile-container .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+}

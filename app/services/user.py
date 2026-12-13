@@ -3,27 +3,40 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.models.user import User
-from app.schemas.user import UserCreate
-from app.core.security import hash_password, verify_password
+
+from app.schemas.user import (
+    UserCreate,
+    UserProfileUpdate,
+    PasswordChange
+)
+
+from app.core.security import (
+    hash_password,
+    verify_password
+)
 
 
 def get_user_by_id(db: Session, user_id: int):
+
     return db.get(User, user_id)
 
 
 def get_user_by_username(db: Session, username: str):
+
     return db.scalar(
         select(User).where(User.username == username)
     )
 
 
 def get_user_by_email(db: Session, email: str):
+
     return db.scalar(
         select(User).where(User.email == email)
     )
 
 
 def create_user(db: Session, user_data: UserCreate):
+
     if get_user_by_username(db, user_data.username):
         raise ValueError("Username already exists")
 
@@ -39,12 +52,15 @@ def create_user(db: Session, user_data: UserCreate):
     )
 
     try:
+
         db.add(user)
         db.commit()
         db.refresh(user)
 
     except IntegrityError as exc:
+
         db.rollback()
+
         raise ValueError(
             "Username or email already exists"
         ) from exc
@@ -57,6 +73,7 @@ def authenticate_user(
     username: str,
     password: str
 ):
+
     user = get_user_by_username(db, username)
 
     if not user:
@@ -69,3 +86,74 @@ def authenticate_user(
         return None
 
     return user
+
+
+def update_user_profile(
+    db: Session,
+    user: User,
+    profile_data: UserProfileUpdate
+):
+
+    updates = profile_data.model_dump(
+        exclude_unset=True
+    )
+
+    if "username" in updates:
+
+        existing_user = get_user_by_username(
+            db,
+            updates["username"]
+        )
+
+        if existing_user and existing_user.id != user.id:
+            raise ValueError("Username already exists")
+
+    if "email" in updates:
+
+        existing_user = get_user_by_email(
+            db,
+            updates["email"]
+        )
+
+        if existing_user and existing_user.id != user.id:
+            raise ValueError("Email already exists")
+
+    for field, value in updates.items():
+        setattr(user, field, value)
+
+    try:
+
+        db.commit()
+        db.refresh(user)
+
+    except IntegrityError as exc:
+
+        db.rollback()
+
+        raise ValueError(
+            "Username or email already exists"
+        ) from exc
+
+    return user
+
+
+def change_user_password(
+    db: Session,
+    user: User,
+    password_data: PasswordChange
+):
+
+    if not verify_password(
+        password_data.current_password,
+        user.password_hash
+    ):
+        raise ValueError(
+            "Current password is incorrect"
+        )
+
+    user.password_hash = hash_password(
+        password_data.new_password
+    )
+
+    db.commit()
+    db.refresh(user)
