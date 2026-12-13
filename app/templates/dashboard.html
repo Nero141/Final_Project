@@ -27,23 +27,101 @@
 
 <div id="message" role="status"></div>
 
+
+<!-- Calculation Form -->
+
 <div class="card">
 
-    <h2>New Calculation</h2>
+    <h2 id="form-title">New Calculation</h2>
 
-    <p>
-        Calculator functionality coming soon.
-    </p>
+    <form id="calculation-form" method="post">
+
+        <input type="hidden" id="calculation-id">
+
+        <div class="form-group">
+
+            <label for="operation">Calculation Type</label>
+
+            <select id="operation" required>
+                <option value="add">Addition</option>
+                <option value="subtract">Subtraction</option>
+                <option value="multiply">Multiplication</option>
+                <option value="divide">Division</option>
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="inputs">
+                Enter numbers (comma-separated)
+            </label>
+
+            <input
+                type="text"
+                id="inputs"
+                placeholder="Example: 5, 10, 15"
+                required
+            >
+
+            <small>Enter at least two numbers.</small>
+
+        </div>
+
+        <div id="calculation-result" role="status" hidden></div>
+
+        <button
+            type="submit"
+            id="submit-button"
+            class="btn btn-primary"
+        >
+            Calculate
+        </button>
+
+        <button
+            type="button"
+            id="cancel-button"
+            class="btn btn-secondary"
+            onclick="resetForm()"
+            hidden
+        >
+            Cancel Edit
+        </button>
+
+    </form>
 
 </div>
+
+
+<!-- Calculation History -->
 
 <div class="card">
 
     <h2>Calculation History</h2>
 
-    <p>
-        Your saved calculations will appear here.
-    </p>
+    <div class="table-container">
+
+        <table id="calculation-table">
+
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Inputs</th>
+                    <th>Result</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="calculation-history">
+                <tr>
+                    <td colspan="5">Loading calculations...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>
 
@@ -52,8 +130,6 @@
 
 {% block scripts %}
 
-<script>
-    loadCurrentUser();
-</script>
+<script src="/static/js/calculator.js"></script>
 
 {% endblock %}

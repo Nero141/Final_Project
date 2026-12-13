@@ -245,3 +245,86 @@ small {
     }
 
 }
+/* =========================
+   Calculation History Table
+   ========================= */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background-color: var(--background);
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.action-buttons .btn {
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+
+/* =========================
+   Calculation Buttons
+   ========================= */
+
+.btn-edit {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-edit:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    width: 100%;
+    background-color: #6b7280;
+    color: white;
+    margin-top: 10px;
+}
+
+.btn-secondary:hover {
+    background-color: #4b5563;
+}
+
+
+/* =========================
+   Calculation Result
+   ========================= */
+
+#calculation-result {
+    background-color: #dcfce7;
+    color: var(--success);
+    padding: 16px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+[hidden] {
+    display: none !important;
+}
