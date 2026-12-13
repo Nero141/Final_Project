@@ -6,6 +6,7 @@ from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from app.routes.user import router as user_router
+from app.routes.calculation import router as calculation_router
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -30,6 +31,7 @@ templates = Jinja2Templates(
 
 
 app.include_router(user_router)
+app.include_router(calculation_router)
 
 @app.get("/", include_in_schema=False)
 def home():
