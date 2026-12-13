@@ -2,24 +2,24 @@
 venv/
 .venv/
 
+# Environment variables
+.env
+.env.*
+!.env.example
+
 # Python cache
 __pycache__/
 *.pyc
 
-# Environment variables and secrets
-.env
-
 # Testing and coverage
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
+
+# Playwright
 test-results/
 playwright-report/
 
-# IDE settings
-.vscode/
-
 # Logs
 *.log
-
-.htmlcov/

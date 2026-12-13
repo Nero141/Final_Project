@@ -373,3 +373,62 @@ tbody tr:hover {
     }
 
 }
+
+/* =========================
+   Frontend Refinements
+   ========================= */
+
+button {
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.form-group small {
+    display: block;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.error,
+.success {
+    overflow-wrap: anywhere;
+}
+
+td {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .action-buttons {
+        flex-wrap: wrap;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+}

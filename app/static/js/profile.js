@@ -198,12 +198,18 @@ passwordForm.addEventListener("submit", async (event) => {
 
         });
 
-        passwordForm.reset();
+       passwordForm.reset();
 
-        showMessage(
-            "Password changed successfully.",
-            "success"
-        );
+sessionStorage.removeItem("access_token");
+
+showMessage(
+    "Password changed successfully. Please log in again.",
+    "success"
+);
+
+setTimeout(() => {
+    window.location.replace("/login");
+}, 2000);
 
     } catch (error) {
 

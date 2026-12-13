@@ -8,6 +8,9 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from app.routes.user import router as user_router
 from app.routes.calculation import router as calculation_router
 
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
 BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
@@ -84,4 +87,25 @@ def profile_page(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="profile.html"
+    )
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(
+    request: Request,
+    exc: RequestValidationError
+):
+
+    errors = []
+
+    for error in exc.errors():
+
+        errors.append({
+            "loc": error["loc"],
+            "msg": error["msg"],
+            "type": error["type"]
+        })
+
+    return JSONResponse(
+        status_code=422,
+        content={"detail": errors}
     )
