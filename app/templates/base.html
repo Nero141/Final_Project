@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Calculations App{% endblock %}</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="/" class="brand">Calculations App</a>
+
+            <nav>
+                {% block navigation %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+                {% endblock %}
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="/static/js/auth.js"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

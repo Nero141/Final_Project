@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Calculations App{% endblock %}
+
+{% block navigation %}
+
+<a href="/dashboard">Dashboard</a>
+
+<button
+    type="button"
+    class="btn btn-danger"
+    onclick="logout()"
+>
+    Logout
+</button>
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1 id="welcome-message">Welcome!</h1>
+
+<p class="subtitle">
+    Create calculations and manage your calculation history.
+</p>
+
+<div id="message" role="status"></div>
+
+<div class="card">
+
+    <h2>New Calculation</h2>
+
+    <p>
+        Calculator functionality coming soon.
+    </p>
+
+</div>
+
+<div class="card">
+
+    <h2>Calculation History</h2>
+
+    <p>
+        Your saved calculations will appear here.
+    </p>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+    loadCurrentUser();
+</script>
+
+{% endblock %}
