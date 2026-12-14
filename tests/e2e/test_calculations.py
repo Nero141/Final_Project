@@ -7,12 +7,25 @@ def create_calculation(page, operation, inputs):
 
     page.locator("#inputs").fill(inputs)
 
-    page.locator("#submit-button").click()
+    with page.expect_response(
+        lambda response:
+        "/calculations/" in response.url
+        and response.request.method == "POST"
+    ) as response_info:
+
+        page.locator("#submit-button").click()
+
+    response = response_info.value
+
+    assert response.status == 201
 
     expect(
         page.locator("#calculation-result")
     ).to_be_visible()
 
+    expect(
+        page.locator("#calculation-history")
+    ).to_contain_text(inputs)
 
 def test_add_calculation(authenticated_page):
 
@@ -37,9 +50,11 @@ def test_browse_calculations(authenticated_page):
 
     create_calculation(page, "multiply", "2, 3, 4")
 
-    page.reload()
-
     rows = page.locator("#calculation-history tr")
+
+    expect(rows).to_have_count(2)
+
+    page.reload()
 
     expect(rows).to_have_count(2)
 
@@ -50,7 +65,6 @@ def test_browse_calculations(authenticated_page):
     expect(
         page.locator("#calculation-history")
     ).to_contain_text("2, 3, 4")
-
 
 def test_read_calculation(authenticated_page):
 
